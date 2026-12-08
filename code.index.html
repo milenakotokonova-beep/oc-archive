@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>OC Archive :: Genso, Sonamatsu & Kaoru</title>
+<script src="https://telegram.org"></script>
+<style>
+:root {
+--bg: #121215;
+--card: #1a1a1f;
+--border: #2c2c35;
+--text: #e6e6eb;
+--muted: #9898a6;
+--accent: #a899c4;
+--accent-bg: rgba(168, 153, 196, 0.14);
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+background-color: var(--bg);
+color: var(--text);
+padding: 16px;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+.container {
+width: 100%;
+max-width: 460px;
+}
+
+.header {
+text-align: center;
+margin-bottom: 16px;
+padding: 10px;
+border-bottom: 1px solid var(--border);
+}
+
+.header-deco {
+font-size: 13px;
+color: var(--muted);
+letter-spacing: 1px;
+margin-bottom: 4px;
+}
+
+.header-title {
+font-size: 18px;
+font-weight: 600;
+color: var(--text);
+}
+
+.tabs {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 8px;
+margin-bottom: 16px;
+}
+
+.tab-btn {
+background: var(--card);
+border: 1px solid var(--border);
+color: var(--muted);
+padding: 10px 6px;
+border-radius: 12px;
+font-size: 14px;
+font-weight: 500;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+
+.tab-btn.active {
+background: var(--accent-bg);
+border-color: var(--accent);
+color: #ffffff;
+box-shadow: 0 0 12px rgba(168, 153, 196, 0.15);
+}
+
+.card {
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 18px;
+animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(4px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.tag {
+display: inline-block;
+font-size: 12px;
+color: var(--accent);
+background: var(--accent-bg);
+padding: 4px 10px;
+border-radius: 999px;
+margin-bottom: 10px;
+}
+
+.char-name {
+font-size: 20px;
+font-weight: 700;
+margin-bottom: 4px;
+}
+
+.char-meaning {
+font-size: 13px;
+color: var(--muted);
+font-style: italic;
+margin-bottom: 14px;
+padding-bottom: 12px;
+border-bottom: 1px solid var(--border);
+}
+
+.field {
+margin-bottom: 12px;
+font-size: 14px;
+line-height: 1.5;
+}
+
+.field-label {
+color: var(--accent);
+font-weight: 600;
+}
+
+.action-btn {
+display: block;
+width: 100%;
+margin-top: 16px;
+padding: 12px;
+text-align: center;
+background: var(--accent);
+color: #121215;
+font-weight: 600;
+font-size: 14px;
+border-radius: 12px;
+text-decoration: none;
+transition: opacity 0.2s;
+}
+
+.action-btn:active {
+opacity: 0.8;
+}
+
+.footer {
+text-align: center;
+margin-top: 18px;
+font-size: 12px;
+color: var(--muted);
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<div class="header-deco">. ݁ ୧ . + archive :: trio . ”</div>
+<div class="header-title">│ .# 𝓸c 𝓪nkets ── ✦ . ☾</div>
+</div>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="selectChar('genso', this)">Генсора</button>
+<button class="tab-btn" onclick="selectChar('sonamatsu', this)">Сонамацу</button>
+<button class="tab-btn" onclick="selectChar('kaoru', this)">Каору</button>
+</div>
+
+<div id="card-content" class="card"></div>
+
+<div class="footer">୨ 𝓪nket₊ :: ↓ . 𐙚</div>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+const characters = {
+genso: {
+tag: "mascot канала",
+name: "Генсора (Генсо)",
+meaning: "幻想空 — «небесная иллюзия / пустой мираж» (в детстве Сора)",
+ageHeight: "19–22 года, 178 см",
+vibe: "Спокойный, слегка ленивый, хитрый и умный меланхолик-интроверт. Легко подстраивается под собеседника, обман — способ выжить. Трепетно относится к себе и тяжело переживает «странное» поведение, ломающее его портрет других.",
+likes: "Тишину, покой, зиму, мороз и сырость. Часто сидит на крыше, так как почти не спит.",
+dislikes: "Непредсказуемых, таких же умных тактиков, лишнюю суету, трату энергии на неинтересное и старое имя «Сора».",
+feature: "Близорукость и астигматизм (правый -1,5; левый -3), очки не носит. Может засыпать, если долго стоит на месте. Основная форма — антро, есть ферал-версия.",
+postUrl: "https://t.me"
+},
+sonamatsu: {
+tag: "investigator",
+name: "Сонамацу",
+meaning: "備松 — «вечно наготове / стойкая сосна»",
+ageHeight: "22 года, 167 см",
+vibe: "Импульсивная, активная, жизнерадостная, добрая и открытая. Горой стоит за друзей, обострённое чувство справедливости и чрезмерное любопытство. Всегда лезет не в свои дела, но раскрывает их до конца.",
+likes: "Песок, отдыхать дома, читать книжки, гулять и ходить на обыски дел — любое расследование сразу притягивает её.",
+dislikes: "Тишину, темноту, больших пауков, мытьё посуды, уборку и людей, которые вечно врут.",
+feature: "Хвост короче обычного, очень гибкая и отлично лазает по деревьям. Часами сидит на ветвях, наблюдая за общей картиной и делая зарисовки в блокноте.",
+postUrl: "https://t.me"
+},
+kaoru: {
+tag: "detective",
+name: "Каору",
+meaning: "薫 — «тонкий аромат, шлейф запаха, дымка»",
+ageHeight: "21 год, 181 см",
+vibe: "Сдержанный, наблюдательный и хладнокровный аналитик. Опирается только на факты, логику и психологию. Кажется отстранённым, но на деле просто не умеет сближаться с людьми. Дотошный до жути.",
+likes: "Порядок в бумагах, крепкий чёрный чай, дождь за окном, старые криминалистические архивы и логические задачи.",
+dislikes: "Огонь (зажигалки, свечи), глубокие водоёмы, хаос, импульсивные поступки и людей, которые слишком много улыбаются, когда скрывают правду.",
+feature: "Раскрыл дело о серийном убийце 20-летней давности. При триггерах (запах гари, близкая вода) сбивается дыхание. Прячет старый шрам от ожога на левом предплечье под длинными рукавами.",
+postUrl: "https://t.me"
+}
+};
+
+function selectChar(key, btn) {
+document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+if (btn) btn.classList.add('active');
+
+const c = characters[key];
+const container = document.getElementById('card-content');
+container.innerHTML = &lt;div class="tag"&gt;${c.tag}</div>
+<div class="char-name">${c.name}&lt;/div&gt; &lt;div class="char-meaning"&gt;${c.meaning}</div>
+<div class="field"><span class="field-label">— возраст / рост:</span> ${c.ageHeight}&lt;/div&gt; &lt;div class="field"&gt;&lt;span class="field-label"&gt;— характер / вайб:&lt;/span&gt; ${c.vibe}</div>
+<div class="field"><span class="field-label">— любит:</span> ${c.likes}&lt;/div&gt; &lt;div class="field"&gt;&lt;span class="field-label"&gt;— не любит:&lt;/span&gt; ${c.dislikes}</div>
+<div class="field"><span class="field-label">— особенность:</span> ${c.feature}&lt;/div&gt; &lt;a class="action-btn" href="${c.postUrl}" target="_blank"&gt;Открыть пост с артами в канале ↗&lt;/a&gt;;
+}
+
+selectChar('genso');
+</script>
+</body>
+</html>
